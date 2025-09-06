@@ -29,8 +29,6 @@ const CardPrinting = () => {
     const [imageUploaded, setImageUploaded] = useState(false);
     const [uploadedImage, setUploadedImage] = useState<string | null>(null);
     const [position, setPosition] = useState('center');
-    const [pixelX, setPixelX] = useState(260);
-    const [pixelY, setPixelY] = useState(160);
     const [isCropperOpen, setIsCropperOpen] = useState(false);
     const [croppedImage, setCroppedImage] = useState<string | null>(null);
     const [availableAreas, setAvailableAreas] = useState<string[]>([]);

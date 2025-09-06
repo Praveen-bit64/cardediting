@@ -18,6 +18,28 @@ const SampleBaseCropper = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
     const imgRef = useRef<HTMLImageElement>(null);
     const previewCanvasRef = useRef<HTMLCanvasElement>(null);
 
+    const onImageLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
+        const { width, height } = e.currentTarget;
+        const aspectRatio = dimensions.width / dimensions.height;
+
+        const crop = centerCrop(
+            makeAspectCrop(
+                {
+                    unit: '%',
+                    width: 90,
+                },
+                aspectRatio,
+                width,
+                height
+            ),
+            width,
+            height
+        );
+
+        setCrop(crop);
+        setIsImageLoaded(true);
+    }, [dimensions.width, dimensions.height]);
+
     if (!isOpen) return null;
 
     const cardTypeOptions = [
@@ -61,28 +83,6 @@ const SampleBaseCropper = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
     const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
         event.preventDefault();
     };
-
-    const onImageLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
-        const { width, height } = e.currentTarget;
-        const aspectRatio = dimensions.width / dimensions.height;
-
-        const crop = centerCrop(
-            makeAspectCrop(
-                {
-                    unit: '%',
-                    width: 90,
-                },
-                aspectRatio,
-                width,
-                height
-            ),
-            width,
-            height
-        );
-
-        setCrop(crop);
-        setIsImageLoaded(true);
-    }, [dimensions.width, dimensions.height]);
 
     const removeFile = () => {
         setSelectedFile(null);
